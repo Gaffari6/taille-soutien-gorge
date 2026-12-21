@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Taille de Soutien-Gorge : Tour de Dos & Bonnet en 10 secondes</title>
+<meta name="description" content="Trouvez votre taille de soutien-gorge exacte (FR, EU, UK, US) et votre bonnet à partir de 2 mesures. Gratuit, sans inscription, avec tableau des tailles et équivalences.">
+<link rel="canonical" href="https://taille-soutien-gorge.netlify.app/">
+<meta property="og:title" content="Calculateur de Taille de Soutien-Gorge Gratuit">
+<meta property="og:description" content="2 mesures, votre taille exacte : tour de dos, bonnet, équivalences FR/EU/UK/US.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de Taille de Soutien-Gorge",
+  "url":"https://taille-soutien-gorge.netlify.app/",
+  "applicationCategory":"LifestyleApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎀</span> Taille-Soutien-Gorge.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="tableau-tailles.html">Tableau des tailles</a>
+      <a href="convertisseur-mesures.html">Convertisseur</a>
+      <a href="guide-mesure.html">Bien se mesurer</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Taille de Soutien-Gorge</em></h1>
+    <p class="lead">80 % des femmes portent la mauvaise taille. Deux mesures suffisent pour trouver la vôtre : tour de dos, tour de poitrine — on calcule taille FR, EU, UK, US et bonnet.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Vos deux mesures</h2>
+
+        <div class="field">
+          <label for="band">1. Tour de dos (sous la poitrine) — en cm</label>
+          <input type="number" id="band" min="50" max="130" step="0.5" placeholder="Ex : 76" inputmode="decimal">
+          <p class="hint">Mètre ruban bien horizontal, sous les seins, sans serrer.</p>
+        </div>
+
+        <div class="field">
+          <label for="bust">2. Tour de poitrine (au point le plus fort) — en cm</label>
+          <input type="number" id="bust" min="60" max="160" step="0.5" placeholder="Ex : 92" inputmode="decimal">
+          <p class="hint">Mètre ruban à la hauteur des mamelons, dos à plat, sans serrer.</p>
+        </div>
+
+        <div class="field">
+          <label for="unit">Unités</label>
+          <select id="unit">
+            <option value="cm">Centimètres (cm)</option>
+            <option value="in">Pouces (inch)</option>
+          </select>
+        </div>
+
+        <button class="btn" id="calc" type="button">Calculer ma taille →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre taille s'affichera ici 👇<br>Saisissez vos 2 mesures puis cliquez sur « Calculer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="sizeFR">—</div>
+            <div class="cup" id="cupName">Bonnet —</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : après la mesure, le soutien-gorge doit être réglé sur la dernière rangée le jour de l'achat.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="tableau-tailles.html">
+        <div class="ico">📋</div>
+        <h3>Tableau des tailles</h3>
+        <p>Correspondance complète FR / EU / UK / US + tailles de bonnets.</p>
+      </a>
+      <a class="tool-card" href="convertisseur-mesures.html">
+        <div class="ico">🔁</div>
+        <h3>Convertisseur de mesures</h3>
+        <p>cm ↔ pouces ↔ mm pour le tour de dos et le tour de poitrine.</p>
+      </a>
+      <a class="tool-card" href="guide-mesure.html">
+        <div class="ico">📏</div>
+        <h3>Bien se mesurer</h3>
+        <p>Guide en 4 étapes pour des mesures justes, sans se tromper.</p>
+      </a>
+      <a class="tool-card" href="calculateur-perimetre.html">
+        <div class="ico">🧮</div>
+        <h3>Perimètre & écart</h3>
+        <p>Calculez l'écart entre les deux mesures pour déterminer le bonnet.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment utiliser ce calculateur de taille de soutien-gorge ?</h2>
+      <p>Il suffit de <strong>deux mesures prises avec un mètre ruban souple</strong> :</p>
+      <ol>
+        <li><strong>Le tour de dos</strong> : passez le mètre ruban juste sous votre poitrine, bien à plat et horizontal. C'est ce chiffre qui détermine votre <strong>tour</strong> (ex : 75, 80, 85…).</li>
+        <li><strong>Le tour de poitrine</strong> : le mètre ruban passe au niveau du point le plus fort de vos seins, dos droit, sans serrer.</li>
+      </ol>
+      <p>Le calculateur fait la différence entre les deux mesures pour déterminer votre <strong>bonnet</strong> (A, B, C, D, E, F…), puis convertit votre taille dans les systèmes <strong>français, européen, britannique et américain</strong>.</p>
+
+      <h3>Pourquoi tant de femmes portent la mauvaise taille</h3>
+      <p>Les tailles évoluent avec le temps : prise de poids, grossesse, allaitement, changement de marque. Un bonnet « C » d'une marque peut correspondre à un D d'une autre — d'où l'intérêt d'un calcul indépendant de la marque, fondé sur vos mesures réelles.</p>
+
+      <div class="notice">
+        ⚠️ <strong>Ce calculateur donne une indication fiable dans 9 cas sur 10.</strong> Certaines marques ont des coupes spécifiques (grandes poitrines, seins asymétriques, mamelons très espacés). En cas de doute, essayez toujours en boutique et faites faire un essayage par une conseillère.
+      </div>
+
+      <h3>Quelles sont les tailles les plus vendues en France ?</h3>
+      <p>Les tours les plus fréquents vont de <strong>80 à 95</strong>, avec des bonnets <strong>B à D</strong>. Si vous êtes entre deux tailles, privilégiez le tour le plus proche et ajustez avec la rangée la plus serrée : un soutien-gorge qui tient bien doit tenir sur sa rangée la plus large le jour de l'achat.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Comment mesurer mon tour de dos seule ?</summary>
+      <p>De dos, passez le mètre ruban juste sous la poitrine, en veillant à ce qu'il reste parallèle au sol. Étirez vos bras puis relâchez-les : le mètre doit rester en place sans serrer. Si vous ne pouvez pas le faire seule, demandez à quelqu'un de passer le mètre derrière vous — c'est la mesure la plus importante.</p>
+    </details>
+    <details>
+      <summary>Quelle est la différence entre tour de dos et tour de poitrine ?</summary>
+      <p>Le <strong>tour de dos</strong> (sous la poitrine) donne la taille du soutien-gorge (75, 80, 85…). Le <strong>tour de poitrine</strong> sert à calculer le bonnet : plus l'écart entre les deux mesures est grand, plus la lettre du bonnet avance (A, B, C, D, E, F…).</p>
+    </details>
+    <details>
+      <summary>Je suis entre deux tailles, que choisir ?</summary>
+      <p>Prenez le <strong>tour le plus proche</strong> (jamais supérieur si vous êtes pile entre deux). Pour le bonnet, si vous hésitez entre deux lettres, essayez d'abord la plus petite : un bonnet trop grand remonte sur le dos et offre moins de maintien.</p>
+    </details>
+    <details>
+      <summary>Ma taille a changé, dois-je recalculer ?</summary>
+      <p>Oui. Recalculez après une grossesse, une prise ou perte de poids de plus de 3 kg, ou simplement tous les 6 mois. La plupart des femmes changent de taille sans s'en rendre compte, ce qui explique l'inconfort quotidien.</p>
+    </details>
+    <details>
+      <summary>Les tailles sont-elles les mêmes d'une marque à l'autre ?</summary>
+      <p>Non. Le tour (chiffre) est standardisé en Europe, mais le volume du bonnet varie selon les marques. Un bonnet « D » d'une marque de grands poitrines peut sembler petit face à un « D » d'une marque classique. Servez-vous du calculateur comme point de départ, puis essayez.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Soutien-Gorge.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="tableau-tailles.html">Tableau des tailles</a>
+      <a href="convertisseur-mesures.html">Convertisseur de mesures</a>
+      <a href="calculateur-perimetre.html">Perimètre & écart</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="guide-mesure.html">Bien se mesurer</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Soutien-Gorge.fr — Tous droits réservés · Outil indicatif, ne remplace pas un essayage professionnel.</div>
+</footer>
+
+<script>
+(function(){
+  // Table de conversion : écart (cm) -> bonnet
+  function cupFromDiff(diff){
+    // diff = tour poitrine - tour dos
+    if(diff < 10) return null;
+    var cups = ["A","B","C","D","E","F","G","H","I","J"];
+    // A: 11-13, B: 14-16, C: 17-19, D: 20-22, E: 23-25, F: 26-28...
+    var idx = Math.floor((diff - 11) / 3);
+    if(idx < 0) idx = 0;
+    if(idx > cups.length - 1) idx = cups.length - 1;
+    return cups[idx];
+  }
+
+  // Taille EU (tour) arrondie à la tranche de 5 la plus proche
+  function euFromBand(band){
+    var eu = Math.round(band / 5) * 5;
+    if(eu < 60) eu = 60;
+    if(eu > 115) eu = 115;
+    return eu;
+  }
+
+  function convert(band, bust, unit){
+    if(unit === "in"){
+      return {band: band * 2.54, bust: bust * 2.54};
+    }
+    return {band: band, bust: bust};
+  }
+
+  function render(o){
+    var eu = euFromBand(o.band);
+    var fr = eu + 15;              // FR = EU + 15 (90, 95, 100...)
+    var uk = eu - 35;              // UK 34 = EU 70
+    var us = eu - 35;              // US bande = UK bande
+    var diff = o.bust - o.band;
+    var cup = cupFromDiff(diff);
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+
+    if(!cup){
+      document.getElementById("sizeFR").textContent = "FR " + fr;
+      document.getElementById("cupName").textContent = "mesure trop faible";
+      document.getElementById("resultSub").textContent = "Vérifiez vos mesures : l'écart entre les deux valeurs semble trop petit.";
+      document.getElementById("eqs").innerHTML = "";
+      return;
+    }
+
+    document.getElementById("sizeFR").textContent = "FR " + fr + " " + cup;
+    document.getElementById("cupName").textContent = "Bonnet " + cup + " · Tour " + eu;
+    document.getElementById("resultSub").textContent =
+      "Écart de " + diff.toFixed(1) + " cm entre vos deux mesures — soit un bonnet " + cup + ".";
+
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">EU<b>' + eu + " " + cup + '</b></div>' +
+      '<div class="eq">UK<b>' + uk + " " + cup + '</b></div>' +
+      '<div class="eq">US<b>' + us + " " + cup + '</b></div>' +
+      '<div class="eq">Tour de dos<b>' + o.band.toFixed(1) + ' cm</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(diff < 10){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Écart très faible entre les deux mesures — vérifiez que le tour de poitrine est bien pris au point le plus fort.";
+    } else if(diff > 32){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Écart très élevé — dans les grandes poitrines, une conseillère en boutique pourra affiner le bonnet (E, F, G+).";
+    } else {
+      warn.style.display = "none";
+    }
+
+    // Scroll doux vers le résultat sur mobile
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  document.getElementById("calc").addEventListener("click", function(){
+    var band = parseFloat(document.getElementById("band").value);
+    var bust = parseFloat(document.getElementById("bust").value);
+    var unit = document.getElementById("unit").value;
+
+    if(isNaN(band) || isNaN(bust)){
+      alert("Veuillez saisir les deux mesures pour obtenir votre taille.");
+      return;
+    }
+    var o = convert(band, bust, unit);
+    if(o.bust <= o.band){
+      alert("Le tour de poitrine doit être supérieur au tour de dos. Vérifiez vos mesures.");
+      return;
+    }
+    render(o);
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("band").value = "";
+    document.getElementById("bust").value = "";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>

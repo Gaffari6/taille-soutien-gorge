@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convertisseur de Mesures Soutien-Gorge : cm, pouces, mm</title>
+<meta name="description" content="Convertissez instantanément vos mesures de soutien-gorge entre centimètres, millimètres et pouces. Outil gratuit en ligne, résultat immédiat.">
+<link rel="canonical" href="https://taille-soutien-gorge.netlify.app/convertisseur-mesures.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎀</span> Taille-Soutien-Gorge.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="tableau-tailles.html">Tableau des tailles</a>
+      <a href="convertisseur-mesures.html">Convertisseur</a>
+      <a href="guide-mesure.html">Bien se mesurer</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Conversisseur de mesures</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Immédiat</span>
+    <h1>Convertisseur de <em>mesures</em></h1>
+    <p class="lead">Vous avez une mesure en pouces (mètre ruban américain) ou en mm ? Convertissez-la en centimètres — et inversement.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <div class="field">
+          <label for="val">Valeur à convertir</label>
+          <input type="number" id="val" step="0.1" placeholder="Ex : 30" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="from">De</label>
+          <select id="from">
+            <option value="cm">Centimètres (cm)</option>
+            <option value="in">Pouces (in)</option>
+            <option value="mm">Millimètres (mm)</option>
+            <option value="m">Mètres (m)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="to">Vers</label>
+          <select id="to">
+            <option value="in">Pouces (in)</option>
+            <option value="cm">Centimètres (cm)</option>
+            <option value="mm">Millimètres (mm)</option>
+            <option value="m">Mètres (m)</option>
+          </select>
+        </div>
+        <button class="btn" id="convert" type="button">Convertir →</button>
+      </div>
+
+      <div class="card">
+        <div class="result">
+          <p class="placeholder" id="ph">Le résultat s'affichera ici.</p>
+          <div id="body" style="display:none">
+            <div class="size" id="out">—</div>
+            <p class="sub" id="formula"></p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Conversions rapides utiles</h3>
+        <table>
+          <tbody>
+            <tr><td>25,4 mm</td><td>=</td><td>1 pouce</td></tr>
+            <tr><td>1 inch</td><td>=</td><td>2,54 cm</td></tr>
+            <tr><td>30 cm</td><td>=</td><td>11,81 in</td></tr>
+            <tr><td>75 cm</td><td>=</td><td>29,53 in</td></tr>
+            <tr><td>80 cm</td><td>=</td><td>31,50 in</td></tr>
+            <tr><td>90 cm</td><td>=</td><td>35,43 in</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="card">
+      <h2>Pourquoi convertir ses mesures de soutien-gorge ?</h2>
+      <p>Deux raisons principales :</p>
+      <ul>
+        <li><strong>Les marques étrangères</strong> affichent leurs tailles en pouces (UK/US) : un tour de 30 pouces correspond à 76 cm, soit un <strong>90 FR</strong>.</li>
+        <li><strong>Les mètres rubans anciens</strong> ou les guides de mesures en ligne utilisent parfois des unités différentes — convertir évite l'erreur de mesure la plus fréquente.</li>
+      </ul>
+      <p>Une fois converti, revenez au <a href="index.html">calculateur principal</a> pour obtenir votre taille complète.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Soutien-Gorge.fr — outil gratuit et indépendant. Vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="tableau-tailles.html">Tableau des tailles</a>
+      <a href="convertisseur-mesures.html">Convertisseur de mesures</a>
+      <a href="calculateur-perimetre.html">Perimètre & écart</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="guide-mesure.html">Bien se mesurer</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Soutien-Gorge.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+(function(){
+  var toCm = {cm:1, in:2.54, mm:0.1, m:100};
+  var unitLabel = {cm:"cm", in:" in", mm:" mm", m:" m"};
+  document.getElementById("convert").addEventListener("click", function(){
+    var v = parseFloat(document.getElementById("val").value);
+    if(isNaN(v)){ alert("Saisissez une valeur à convertir."); return; }
+    var f = document.getElementById("from").value;
+    var t = document.getElementById("to").value;
+    var res = v * toCm[f] / toCm[t];
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("out").textContent = res.toFixed(2) + unitLabel[t];
+    document.getElementById("formula").textContent =
+      v + unitLabel[f] + " × " + (toCm[f]/toCm[t]).toFixed(4) + " = " + res.toFixed(2) + unitLabel[t];
+  });
+})();
+</script>
+
+</body>
+</html>

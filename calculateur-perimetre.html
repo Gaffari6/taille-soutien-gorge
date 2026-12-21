@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Perimètre et Écart de Mesures — Bonnet de Soutien-Gorge</title>
+<meta name="description" content="Calculez l'écart entre votre tour de poitrine et votre tour de dos, et déterminez instantanément votre lettre de bonnet (A à H).">
+<link rel="canonical" href="https://taille-soutien-gorge.netlify.app/calculateur-perimetre.html">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>🎀</span> Taille-Soutien-Gorge.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="tableau-tailles.html">Tableau des tailles</a>
+      <a href="convertisseur-mesures.html">Convertisseur</a>
+      <a href="guide-mesure.html">Bien se mesurer</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Perimètre & écart</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Sous-outil</span>
+    <h1>Calculateur de <em>perimètre & écart</em></h1>
+    <p class="lead">Vous connaissez déjà vos deux mesures ? Cet outil isole l'écart et vous donne directement la lettre du bonnet.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <div class="field">
+          <label for="b1">Tour de poitrine (cm)</label>
+          <input type="number" id="b1" step="0.5" placeholder="Ex : 94" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="b2">Tour de dos / sous-poitrine (cm)</label>
+          <input type="number" id="b2" step="0.5" placeholder="Ex : 76" inputmode="decimal">
+        </div>
+        <button class="btn" id="go" type="button">Calculer l'écart →</button>
+        <p class="hint" style="margin-top:12px">Formule : <strong>écart = tour de poitrine − tour de dos</strong></p>
+      </div>
+
+      <div class="card">
+        <div class="result">
+          <p class="placeholder" id="ph">L'écart et le bonnet s'afficheront ici.</p>
+          <div id="body" style="display:none">
+            <div class="size" id="diff">—</div>
+            <div class="cup" id="cup">Bonnet —</div>
+            <p class="sub" id="note"></p>
+          </div>
+        </div>
+        <h3 style="font-size:1rem;margin:20px 0 8px;color:var(--primary-dark)">Rappel des écartes</h3>
+        <table>
+          <thead><tr><th>Écart</th><th>Bonnet</th></tr></thead>
+          <tbody>
+            <tr><td>11 – 13 cm</td><td>A</td></tr>
+            <tr><td>14 – 16 cm</td><td>B</td></tr>
+            <tr><td>17 – 19 cm</td><td>C</td></tr>
+            <tr><td>20 – 22 cm</td><td>D</td></tr>
+            <tr><td>23 – 25 cm</td><td>E</td></tr>
+            <tr><td>26 – 28 cm</td><td>F</td></tr>
+            <tr><td>29 – 31 cm</td><td>G</td></tr>
+            <tr><td>32 – 34 cm</td><td>H</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Soutien-Gorge.fr — outil gratuit et indépendant. Vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="tableau-tailles.html">Tableau des tailles</a>
+      <a href="convertisseur-mesures.html">Convertisseur de mesures</a>
+      <a href="calculateur-perimetre.html">Perimètre & écart</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="guide-mesure.html">Bien se mesurer</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Soutien-Gorge.fr — Tous droits réservés</div>
+</footer>
+
+<script>
+(function(){
+  function cup(diff){
+    if(diff < 11) return null;
+    var cups = ["A","B","C","D","E","F","G","H","I","J"];
+    var i = Math.floor((diff - 11) / 3);
+    if(i < 0) i = 0;
+    if(i > cups.length - 1) i = cups.length - 1;
+    return cups[i];
+  }
+  document.getElementById("go").addEventListener("click", function(){
+    var a = parseFloat(document.getElementById("b1").value);
+    var b = parseFloat(document.getElementById("b2").value);
+    if(isNaN(a) || isNaN(b)){ alert("Saisissez les deux mesures."); return; }
+    var d = a - b;
+    document.getElementById("ph").style.display = "none";
+    document.getElementById("body").style.display = "block";
+    document.getElementById("diff").textContent = d.toFixed(1) + " cm";
+    var c = cup(d);
+    document.getElementById("cup").textContent = c ? "Bonnet " + c : "écart trop faible";
+    document.getElementById("note").textContent = c
+      ? "Un écart de " + d.toFixed(1) + " cm correspond au bonnet " + c + "."
+      : "Vérifiez vos mesures : l'écart doit être d'au moins 11 cm.";
+  });
+})();
+</script>
+
+</body>
+</html>
